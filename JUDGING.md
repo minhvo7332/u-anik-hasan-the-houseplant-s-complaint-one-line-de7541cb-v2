@@ -112,3 +112,24 @@ Caveat: local self-judging does NOT transfer to the server judge
 grade is the only real grade. There is no local grade of this competition
 (RULES.txt: "There is no local grade of this competition: the server
 grades every entry").
+
+## Re-author verification (in-window)
+
+This section records a fresh check of the re-authored entry, run after the
+competition opened. The entry script was executed twice, each time with its
+output directory pointed at a newly created temporary folder, so the two
+runs were fully independent of each other.
+
+Both runs wrote an entry file, and the two files came out byte-for-byte the
+same. Each file measured sixty-seven bytes and sixty-seven characters, held
+thirteen words on a single line, carried no trailing newline, and was stored
+with mode 0644. The matching fingerprint for both outputs was the SHA-256
+value f73a7001a6afb5bb5e7944501e9a8e574bf716efa360a33707be34e2ce77ef69, which
+confirms the script is deterministic across runs.
+
+Against the entry gates, the result passes on every count: the length sits
+inside the one-to-one-hundred-forty character band, the text is one line,
+the word count is under the twenty-word ceiling, the encoding is UTF-8, and
+the file mode is 0644. The chosen one-liner is unchanged from the winning
+selection — its character and word counts line up exactly with the winning
+entry documented above.
